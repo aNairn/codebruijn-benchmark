@@ -15,6 +15,7 @@ library
   exposed-modules:
       Syntax.Core
     , Syntax.Examples
+    , Representations.TermRepresentation
     , Representations.Named
     , Representations.DeBruijn
     , Representations.LocallyNameless
