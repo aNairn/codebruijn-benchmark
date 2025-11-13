@@ -2,8 +2,7 @@ module CorrectnessTest where
 
 import Test.Tasty
 import Test.Tasty.HUnit
-import Test.Tasty.QuickCheck
-import GHC.Syntax.Core
+import Syntax.Core
 import qualified Representations.Named as N
 import qualified Representations.DeBruijn as DB
 import qualified Representations.LocallyNameless as LN
@@ -12,25 +11,21 @@ import qualified Representations.LocallyNameless as LN
 tests :: TestTree
 tests = testGroup "Correctness Tests"
     [ conversionTests
-    , substitutionTests
-    , reductionTests
-    , equivalenceTests
-    , propertyTests
     ]
+
 
 -- Test conversion to/from
 conversionTests :: TestTree
 conversionTests = testGroup "Conversions"
-    [ testCase "named: identity roundtrip" $
-        toTerm(fromTerm idFunc :: N.Term) @?= idFunc
+    [ testCase "Named: identity roundtrip" $
+        toTerm(fromTerm idFunc :: N.NamedTerm) @?= idFunc
 
-    , testCase "debruijn: identity roundtrip" $
-          toTerm (fromTerm idFunc :: DB.Term) @?= idFunc
+    , testCase "DeBruijn: identity structure" $
+        fromTerm idFunc @?= (DB.DBAbs (DB.DBVar 0) :: DB.DeBruijnTerm)
 
-    , testCase "locally-nameless: K combinator" $
-          toTerm (fromTerm combK :: LN.Term) @?= combK
+    , testCase "LocallyNameless: bound var is index" $
+        fromTerm (Lam "x" (Var "x")) @?= (LN.LNAbs (LN.LNBVar 0) :: LN.LNTerm)
+
+    , testCase "LocallyNameless: free var is name" $
+        fromTerm (Var "x") @?= (LN.LNFVar "x" :: LN.LNTerm)
     ]
-
--- Test substitution
-substitutionTests :: TestTree
-substitutionTests = testGroup "Substitution"

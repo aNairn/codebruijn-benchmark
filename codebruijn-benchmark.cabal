@@ -7,15 +7,24 @@ license:            MIT
 build-type:         Simple
 extra-source-files: README.md
 
+common shared-properties
+  default-language: Haskell2010
+  ghc-options:      -Wall -O2
+  build-depends:
+      base >=4.14 && <5
+    , containers
+    , mtl
+    , deepseq >=1.4
+
 -- ============================================
 -- Library: shared code (Syntax, Representations, etc.)
 -- ============================================
 library
+  import:           shared-properties
   hs-source-dirs:   src
   exposed-modules:
       Syntax.Core
     , Syntax.Examples
-    , Representations.TermRepresentation
     , Representations.Named
     , Representations.DeBruijn
     , Representations.LocallyNameless
@@ -33,38 +42,32 @@ library
     , TestCases.Standard
     , Utils.Fresh
     , Utils.Pretty
-  build-depends:
-      base >=4.14 && <5
-  default-language: Haskell2010
 
 -- ============================================
 -- Executable: benchmarking entry point
 -- ============================================
 executable codebruijn-benchmark
+  import:           shared-properties
   hs-source-dirs:   bench
   main-is:          Main.hs
   build-depends:
-      base >=4.14 && <5,
       codebruijn-benchmark
-  ghc-options:      -Wall -O2
-  default-language: Haskell2010
+    , criterion
+    , deepseq >=1.4
+  ghc-options:      -threaded -rtsopts -with-rtsopts=-N
 
 -- ============================================
 -- Test suite: correctness + property tests
 -- ============================================
 test-suite tests
-  type:              exitcode-stdio-1.0
-  hs-source-dirs:    test
-  main-is:           Properties.hs
-  other-modules:
-      CorrectnessTest
-    , Equivalence
+  import:           shared-properties
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          CorrectnessTest.hs
   build-depends:
-      ghc >=9.6,
-      base >=4.14 && <5,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
       codebruijn-benchmark
-  ghc-options:       -Wall
-  default-language:  Haskell2010
+    , tasty
+    , tasty-hunit
+    , tasty-quickcheck
+    , deepseq >=1.4
+  ghc-options:      -threaded

@@ -47,10 +47,10 @@ getBinDir, getLibDir, getDynLibDir, getDataDir, getLibexecDir, getSysconfDir :: 
 
 bindir, libdir, dynlibdir, datadir, libexecdir, sysconfdir :: FilePath
 bindir     = "C:\\cabal\\bin"
-libdir     = "C:\\cabal\\x86_64-windows-ghc-9.6.7\\codebruijn-benchmark-0.1.0.0-inplace-codebruijn-benchmark"
+libdir     = "C:\\cabal\\x86_64-windows-ghc-9.6.7\\codebruijn-benchmark-0.1.0.0-inplace-tests"
 dynlibdir  = "C:\\cabal\\x86_64-windows-ghc-9.6.7"
 datadir    = "C:\\cabal\\x86_64-windows-ghc-9.6.7\\codebruijn-benchmark-0.1.0.0"
-libexecdir = "C:\\cabal\\codebruijn-benchmark-0.1.0.0-inplace-codebruijn-benchmark\\x86_64-windows-ghc-9.6.7\\codebruijn-benchmark-0.1.0.0"
+libexecdir = "C:\\cabal\\codebruijn-benchmark-0.1.0.0-inplace-tests\\x86_64-windows-ghc-9.6.7\\codebruijn-benchmark-0.1.0.0"
 sysconfdir = "C:\\cabal\\etc"
 
 getBinDir     = catchIO (getEnv "codebruijn_benchmark_bindir")     (\_ -> return bindir)
