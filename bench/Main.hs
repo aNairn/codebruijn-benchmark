@@ -9,5 +9,5 @@ import qualified Representations.CoDeBruijn as CB
 import TestCases.Generator
 
 main :: IO ()
-main = defaultMain
+main = undefined
     
