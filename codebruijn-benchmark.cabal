@@ -64,6 +64,8 @@ test-suite tests
   type:             exitcode-stdio-1.0
   hs-source-dirs:   test
   main-is:          CorrectnessTest.hs
+  other-modules:
+      ArbitraryInstances
   build-depends:
       codebruijn-benchmark
     , tasty
