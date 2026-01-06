@@ -1,3 +1,4 @@
+{-# OPTIONS_GHC -Wno-unused-matches #-}
 module Representations.DeBruijn where
 
 import Syntax.Core
