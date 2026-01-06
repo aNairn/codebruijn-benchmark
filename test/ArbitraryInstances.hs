@@ -1,3 +1,4 @@
+{-# OPTIONS_GHC -Wno-orphans #-}
 module ArbitraryInstances where
 
 import Test.Tasty.QuickCheck
