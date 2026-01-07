@@ -10,6 +10,8 @@ import ArbitraryInstances()
 import qualified Representations.Named as N
 import qualified Representations.DeBruijn as DB
 import qualified Representations.LocallyNameless as LN
+import Syntax.TermRep
+import Syntax.Examples
 
 --------------------------------------------------------------------------------
 -- Main test tree

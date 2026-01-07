@@ -2,6 +2,7 @@
 module Representations.DeBruijn where
 
 import Syntax.Core
+import Syntax.TermRep
 import qualified Data.Map.Strict as Map
 import qualified Data.Set as Set
 

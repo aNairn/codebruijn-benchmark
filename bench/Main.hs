@@ -1,13 +1,7 @@
 module Main where
 
 import Criterion.Main
-import Syntax.Core
-import qualified Representations.Named as N
-import qualified Representations.DeBruijn as DB
-import qualified Representations.LocallyNameless as LN
-import qualified Representations.CoDeBruijn as CB
-import TestCases.Generator
+import Benchmarks.Suite
 
 main :: IO ()
-main = undefined
-    
+main = defaultMain allBenchmarks

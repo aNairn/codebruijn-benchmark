@@ -2,10 +2,14 @@
 module Representations.Named where
 
 import Syntax.Core
+import Syntax.TermRep
 import Data.List (elemIndex)
 import qualified Data.Set as Set
 
+------------------------------------------------------------
 -- | Named representation of lambda terms
+------------------------------------------------------------
+
 data NamedTerm
     = NVar String
     | NAbs String NamedTerm

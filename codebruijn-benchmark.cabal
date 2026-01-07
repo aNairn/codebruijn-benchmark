@@ -1,8 +1,8 @@
 cabal-version:      2.4
 name:               codebruijn-benchmark
 version:            0.1.0.0
-author:             Your Name
-maintainer:         you@example.com
+author:             Robert Nairn
+maintainer:         robert.nairn.2022@uni.strath.ac.uk
 license:            MIT
 build-type:         Simple
 extra-source-files: README.md
@@ -17,13 +17,14 @@ common shared-properties
     , deepseq >=1.4
 
 -- ============================================
--- Library: shared code (Syntax, Representations, etc.)
+-- Library: shared code (Syntax, Representations, Operations, Utils)
 -- ============================================
 library
   import:           shared-properties
   hs-source-dirs:   src
   exposed-modules:
       Syntax.Core
+    , Syntax.TermRep
     , Syntax.Examples
     , Representations.Named
     , Representations.DeBruijn
@@ -32,24 +33,34 @@ library
     , Representations.HOAS
     , Operations.Substitution
     , Operations.Reduction
+    , Operations.Normalisation
     , Operations.AlphaEquiv
     , Operations.TypeChecking
-    , Benchmarks.Suite
-    , Benchmarks.Micro
-    , Benchmarks.Macro
-    , Benchmarks.Pathological
     , TestCases.Generator
     , TestCases.Standard
     , Utils.Fresh
     , Utils.Pretty
+    , Utils.NFDataInstances
+  build-depends:
+      base
+    , containers
+    , mtl
+    , deepseq >=1.4
 
 -- ============================================
--- Executable: benchmarking entry point
+-- Benchmark suite (Criterion)
 -- ============================================
-executable codebruijn-benchmark
+benchmark benchmarks
   import:           shared-properties
+  type:             exitcode-stdio-1.0
   hs-source-dirs:   bench
   main-is:          Main.hs
+  other-modules:
+      Benchmarks.Suite
+    , Benchmarks.Common
+    , Benchmarks.Micro
+    , Benchmarks.Macro
+    , Benchmarks.Pathological
   build-depends:
       codebruijn-benchmark
     , criterion
@@ -57,7 +68,7 @@ executable codebruijn-benchmark
   ghc-options:      -threaded -rtsopts -with-rtsopts=-N
 
 -- ============================================
--- Test suite: correctness + property tests
+-- Test suite
 -- ============================================
 test-suite tests
   import:           shared-properties
@@ -67,7 +78,8 @@ test-suite tests
   other-modules:
       ArbitraryInstances
   build-depends:
-      codebruijn-benchmark
+      base
+    , codebruijn-benchmark
     , tasty
     , tasty-hunit
     , tasty-quickcheck

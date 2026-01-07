@@ -1,6 +1,7 @@
 module Representations.HOAS where
 
 import Syntax.Core
+import Syntax.TermRep
 
 data HOASTerm
     = HOASVar String
