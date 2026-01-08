@@ -7,6 +7,7 @@ import Syntax.TermRep
 import qualified Representations.Named            as N
 import qualified Representations.DeBruijn        as DB
 import qualified Representations.LocallyNameless as LN
+import qualified Representations.CoDeBruijn      as CD
 
 ------------------------------------------------------------
 -- | Generic alpha-equivalence class
@@ -28,6 +29,9 @@ instance AlphaEquiv DB.DeBruijnTerm where
 
 instance AlphaEquiv LN.LNTerm where
     alphaEquivRep = alphaEquiv
+
+instance AlphaEquiv CD.CoDeBruijnTerm where
+    alphaEquivRep = CD.cbAlphaEquiv
 
 ------------------------------------------------------------
 -- | Generic alpha-equivalence on 'Term' via any representation
@@ -61,3 +65,6 @@ alphaEquivLocallyNameless :: Term -> Term -> Bool
 alphaEquivLocallyNameless =
     alphaEquivVia (fromTerm :: Term -> LN.LNTerm)
 
+alphaEquivCoDeBruijn :: Term -> Term -> Bool
+alphaEquivCoDeBruijn =
+    alphaEquivVia (fromTerm :: Term -> CD.CoDeBruijnTerm)

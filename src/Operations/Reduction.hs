@@ -7,6 +7,7 @@ import Syntax.TermRep
 import qualified Representations.Named            as N
 import qualified Representations.DeBruijn        as DB
 import qualified Representations.LocallyNameless as LN
+import qualified Representations.CoDeBruijn      as CD
 
 ------------------------------------------------------------
 -- | Generic reduction class
@@ -28,6 +29,9 @@ instance Reduction DB.DeBruijnTerm where
 
 instance Reduction LN.LNTerm where
     betaReduceRep = betaReduce
+
+instance Reduction CD.CoDeBruijnTerm where
+    betaReduceRep = CD.cbBetaReduce
 
 ------------------------------------------------------------
 -- | Generic β-reduction on 'Term' via any representation
@@ -58,3 +62,7 @@ betaStepDeBruijn =
 betaStepLocallyNameless :: Term -> Maybe Term
 betaStepLocallyNameless =
     betaStepVia (fromTerm :: Term -> LN.LNTerm)
+
+betaStepCoDeBruijn :: Term -> Maybe Term
+betaStepCoDeBruijn =
+    betaStepVia (fromTerm :: Term -> CD.CoDeBruijnTerm)

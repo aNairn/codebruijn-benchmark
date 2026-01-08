@@ -1,8 +1,7 @@
 module Main where
 
 import Criterion.Main 
-import Criterion.Types (Config(..)) 
-import Criterion.Main.Options (defaultConfig) 
+import Criterion.Types (Config(..))
 import Benchmarks.Suite
 
 main :: IO ()
@@ -14,6 +13,7 @@ main = do
     putStrLn "   - Named"
     putStrLn "   - DeBruijn"
     putStrLn "   - LocallyNameless"
+    putStrLn "   - CoDeBruijn"
     putStrLn ""
     putStrLn "  Groups:"
     putStrLn "   - Microbenchmarks      (small terms, single steps)"

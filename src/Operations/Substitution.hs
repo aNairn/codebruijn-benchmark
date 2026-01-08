@@ -6,6 +6,7 @@ import Syntax.TermRep
 import qualified Representations.Named as N
 import qualified Representations.DeBruijn as DB
 import qualified Representations.LocallyNameless as LN
+import qualified Representations.CoDeBruijn as CD
 
 ------------------------------------------------------------
 -- | Generic substitution class
@@ -28,6 +29,10 @@ instance Substitution DB.DeBruijnTerm where
 -- Locally nameless terms 
 instance Substitution LN.LNTerm where 
     substituteRep = substitute
+
+-- Co-De Bruijn terms
+instance Substitution CD.CoDeBruijnTerm where
+    substituteRep = CD.cbSubstitute
 
 ------------------------------------------------------------ 
 -- Generic substitution on 'Term' via any representation 
@@ -61,3 +66,8 @@ substituteDeBruijn =
 substituteLocallyNameless :: String -> Term -> Term -> Term
 substituteLocallyNameless =
     substituteVia (fromTerm :: Term -> LN.LNTerm)
+
+-- | Substitution using the CoDeBruijn representation
+substituteCoDeBruijn :: String -> Term -> Term -> Term
+substituteCoDeBruijn =
+    substituteVia (fromTerm :: Term -> CD.CoDeBruijnTerm)

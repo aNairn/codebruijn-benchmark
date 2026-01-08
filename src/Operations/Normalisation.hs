@@ -8,6 +8,7 @@ import Operations.Reduction
 import qualified Representations.Named            as N
 import qualified Representations.DeBruijn        as DB
 import qualified Representations.LocallyNameless as LN
+import qualified Representations.CoDeBruijn      as CD
 
 ------------------------------------------------------------
 -- | Generic normalisation class
@@ -36,6 +37,9 @@ instance Normalisation DB.DeBruijnTerm where
     normalFormRep = normalFormFromReduction
 
 instance Normalisation LN.LNTerm where
+    normalFormRep = normalFormFromReduction
+
+instance Normalisation CD.CoDeBruijnTerm where
     normalFormRep = normalFormFromReduction
 
 ------------------------------------------------------------
@@ -67,3 +71,7 @@ betaNormalFormDeBruijn =
 betaNormalFormLocallyNameless :: Term -> Term
 betaNormalFormLocallyNameless =
     betaNormalFormVia (fromTerm :: Term -> LN.LNTerm)
+
+betaNormalFormCoDeBruijn :: Term -> Term
+betaNormalFormCoDeBruijn =
+    betaNormalFormVia (fromTerm :: Term -> CD.CoDeBruijnTerm)
