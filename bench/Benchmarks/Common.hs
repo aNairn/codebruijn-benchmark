@@ -6,7 +6,6 @@ import Syntax.TermRep
 import qualified Representations.Named            as N
 import qualified Representations.DeBruijn        as DB
 import qualified Representations.LocallyNameless as LN
-import qualified Representations.CoDeBruijn      as CD
 import Operations.AlphaEquiv
 import Operations.Substitution
 import Operations.Reduction
@@ -56,9 +55,6 @@ alphaBundles rhs =
 
   , RepBundle "LocallyNameless"
       (\t -> alphaEquivVia (fromTerm :: Term -> LN.LNTerm) t rhs)
-
-  , RepBundle "CoDeBruijn"
-      (\t -> alphaEquivVia (fromTerm :: Term -> CD.CoDeBruijnTerm) t rhs)
   ]
 
 ------------------------------------------------------------
@@ -72,8 +68,6 @@ substitutionBundles =
       (\t -> substituteVia (fromTerm :: Term -> DB.DeBruijnTerm) "x" (Var "y") t)
   , RepBundle "LocallyNameless"
       (\t -> substituteVia (fromTerm :: Term -> LN.LNTerm) "x" (Var "y") t)
-  , RepBundle "CoDeBruijn"
-      (\t -> substituteVia (fromTerm :: Term -> CD.CoDeBruijnTerm) "x" (Var "y") t)
   ]
 
 ------------------------------------------------------------
@@ -87,8 +81,6 @@ betaStepBundles =
       (betaStepVia (fromTerm :: Term -> DB.DeBruijnTerm))
   , RepBundle "LocallyNameless"
       (betaStepVia (fromTerm :: Term -> LN.LNTerm))
-  , RepBundle "CoDeBruijn"
-      (betaStepVia (fromTerm :: Term -> CD.CoDeBruijnTerm))
   ]
 
 ------------------------------------------------------------
@@ -102,6 +94,4 @@ normalisationBundles =
       (betaNormalFormVia (fromTerm :: Term -> DB.DeBruijnTerm))
   , RepBundle "LocallyNameless"
       (betaNormalFormVia (fromTerm :: Term -> LN.LNTerm))
-  , RepBundle "CoDeBruijn"
-      (betaNormalFormVia (fromTerm :: Term -> CD.CoDeBruijnTerm))
   ]
