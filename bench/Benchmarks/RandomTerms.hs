@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-type-defaults #-}
 module Benchmarks.RandomTerms where
 
 import Criterion.Main
